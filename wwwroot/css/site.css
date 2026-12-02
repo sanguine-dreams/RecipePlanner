@@ -1,0 +1,59 @@
+/* Palette: #F5DC75 butter, #F07F47 orange, #D35345 coral, #831B37 burgundy.
+   Fonts load in _Layout: Shantell Sans for everything, Amatic SC for big brush headings. */
+
+body {
+    font-family: 'Shantell Sans', system-ui, sans-serif;
+    color: #4a1d28;
+    background-color: #F5DC75;
+    /* Graph-paper grid: thin burgundy lines every 32px */
+    background-image:
+        linear-gradient(rgba(131, 27, 55, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(131, 27, 55, 0.1) 1px, transparent 1px);
+    background-size: 32px 32px;
+}
+
+.font-brush {
+    font-family: 'Amatic SC', cursive;
+}
+
+/* Paper pieces. The torn top and bottom edges are a clip-path set by site.js on anything with data-torn.
+   clip-path also cuts off box-shadow, so the shadow comes from a drop-shadow on this wrapper instead. */
+.paper-wrap {
+    filter: drop-shadow(0 2px 2px rgba(74, 29, 40, 0.2)) drop-shadow(0 12px 14px rgba(74, 29, 40, 0.25));
+}
+
+/* Faint paper tints, each a very pale version of a palette colour; picked per recipe from its Id */
+.tint-peach  { background-color: #fde9dc; } /* from #F07F47 */
+.tint-blush  { background-color: #f9e2de; } /* from #D35345 */
+.tint-butter { background-color: #fcf3d0; } /* from #F5DC75 */
+.tint-cream  { background-color: #fffaf0; }
+
+/* Strip of butter tape across the top of a meal-plan copy */
+.tape {
+    position: absolute;
+    z-index: 2;
+    top: -12px;
+    left: 50%;
+    width: 84px;
+    height: 24px;
+    margin-left: -42px;
+    background: rgba(245, 220, 117, 0.75);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Faint ruled lines for the shopping list */
+.lined {
+    line-height: 2.1rem;
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(2.1rem - 1px),
+        #e9dfd2 calc(2.1rem - 1px),
+        #e9dfd2 2.1rem
+    );
+}
+
+/* MVC renders the validation summary even when there are no errors; hide it until it has some */
+.validation-summary-valid {
+    display: none;
+}

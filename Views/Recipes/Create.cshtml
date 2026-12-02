@@ -1,0 +1,47 @@
+﻿@using RecipePlanner.Models.RecipeViews
+@model CreateRecipeViewModel
+
+@{
+    ViewData["Title"] = "New recipe";
+    // Inputs look like lines on the paper: dashed until you click in, then solid
+    var line = "w-full border-0 border-b-2 border-dashed border-[#831B37]/40 bg-transparent px-1 py-1 focus:border-solid focus:border-[#831B37] focus:outline-none";
+}
+
+<h1 class="font-brush mb-10 text-7xl leading-[0.85] text-[#831B37] sm:text-8xl">New recipe</h1>
+
+<div class="paper-wrap mx-auto max-w-2xl">
+    <form asp-action="Create" method="post" class="tint-cream space-y-8 px-8 pt-10 pb-8" data-torn="7">
+        <div asp-validation-summary="All" class="rounded-sm border-2 border-[#D35345] bg-[#f9e2de] p-3 text-sm text-[#831B37]"></div>
+
+        <div>
+            <label asp-for="Name" class="mb-1 block text-sm font-bold tracking-wider text-[#831B37]/70 uppercase"></label>
+            <input asp-for="Name" class="@line text-xl" />
+        </div>
+
+        <div>
+            <h2 class="mb-1 text-sm font-bold tracking-wider text-[#831B37]/70 uppercase">Ingredients</h2>
+            <p class="mb-4 text-sm text-[#831B37]/60 italic">Leave a row empty to skip it.</p>
+            <div class="space-y-3">
+                @for (var i = 0; i < Model.Lines.Count; i++)
+                {
+                    <div class="grid grid-cols-[1fr_5rem_7rem] gap-3 sm:grid-cols-[1fr_7rem_9rem]">
+                        <input asp-for="Lines[i].Name" placeholder="ingredient" class="@line" />
+                        <input asp-for="Lines[i].Amount" placeholder="0" class="@line" />
+                        <select asp-for="Lines[i].Unit" asp-items="Html.GetEnumSelectList<Unit>()" class="@line"></select>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div>
+            <label asp-for="Instructions" class="mb-1 block text-sm font-bold tracking-wider text-[#831B37]/70 uppercase"></label>
+            @* Multi-line, so each step can go on its own line; the close-up shows the line breaks *@
+            <textarea asp-for="Instructions" rows="5" placeholder="One step per line" class="@line resize-y"></textarea>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <button type="submit" class="rounded-full bg-[#831B37] px-6 py-2 font-bold text-[#F5DC75] hover:bg-[#F07F47] hover:text-white">Save recipe</button>
+            <a asp-controller="Rotation" asp-action="Index" class="text-[#831B37]/70 hover:text-[#831B37]">cancel</a>
+        </div>
+    </form>
+</div>

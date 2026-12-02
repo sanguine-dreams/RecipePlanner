@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RecipePlanner</title>
+    <link rel="icon" type="image/svg+xml" href="~/img/decor/shaker-09.svg" />
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@@700&family=Shantell+Sans:ital,wght@@0,400;0,600;0,800;1,500&display=swap" />
+    <script src="https://cdn.jsdelivr.net/npm/@@tailwindcss/browser@4.1.11"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/RecipePlanner.styles.css" asp-append-version="true" />
+</head>
+<body class="flex min-h-screen flex-col antialiased">
+
+    @* Background: a kitchen counter sketched in burgundy, faint, fixed along the bottom of the window *@
+    <svg class="pointer-events-none fixed inset-x-0 bottom-0 z-0 h-[240px] w-full opacity-25" viewBox="0 0 1600 290" preserveAspectRatio="xMidYMax meet"
+         fill="none" stroke="#831B37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M0 270 L1600 270" />
+        <path d="M120 268 L330 268 Q340 262 330 256 L120 256 Q110 262 120 268 Z" />
+        <circle cx="190" cy="236" r="20" /><path d="M183 216 q7 -8 14 0 M190 216 l0 -8" />
+        <path d="M230 250 L310 238 L318 244 L238 254 Z" /><path d="M310 238 L330 233 L336 240 L318 244" />
+        <path d="M620 270 L620 190 L760 190 L760 270" /><path d="M610 190 L770 190" />
+        <path d="M605 205 q-18 0 -18 12 M775 205 q18 0 18 12" /><path d="M640 182 q50 -16 100 0" />
+        <path d="M645 150 q-12 -16 0 -32 q12 -16 0 -32 M690 140 q-12 -16 0 -32 q12 -16 0 -32 M735 150 q-12 -16 0 -32 q12 -16 0 -32" stroke-width="1.8" />
+        <path d="M1020 270 L1015 200 L1075 200 L1070 270 Z" /><path d="M1030 200 L1022 120 M1060 200 L1068 115" />
+        <path d="M1068 115 q-14 -30 0 -50 q14 20 0 50 M1068 115 q-6 -30 0 -50 M1068 115 q6 -30 0 -50" />
+        <path d="M1200 262 C 1240 255, 1280 250, 1312 236" />
+        <path d="M1215 259 l-6 -12 M1215 259 l4 12 M1235 255 l-6 -12 M1235 255 l4 12 M1255 251 l-5 -12 M1255 251 l5 11 M1275 246 l-4 -12 M1275 246 l5 10" />
+        <path d="M1420 270 L1412 210 L1478 210 L1470 270 Z" /><path d="M1478 222 q22 0 20 18 q-2 14 -24 14" />
+    </svg>
+
+    <header class="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 lg:px-12">
+        <a class="font-brush text-5xl text-[#831B37]" asp-area="" asp-controller="Rotation" asp-action="Index">RecipePlanner</a>
+        @* Pages can put their own buttons here (the meal plan page puts the shopping list button) *@
+        @await RenderSectionAsync("HeaderActions", required: false)
+    </header>
+
+    <main role="main" class="relative z-10 w-full flex-1 px-6 pt-10 pb-64 lg:px-12">
+        @RenderBody()
+    </main>
+
+    <footer class="relative z-10 pb-6 text-center text-xs text-[#831B37]/70">
+        &copy; 2026 RecipePlanner · Illustrations: <a href="https://www.vecteezy.com" class="underline">Vecteezy.com</a>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
