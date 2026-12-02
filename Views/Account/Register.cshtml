@@ -1,0 +1,40 @@
+@using RecipePlanner.Models.AccountViews
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Make an account";
+    var line = "w-full border-0 border-b-2 border-dashed border-[#831B37]/40 bg-transparent px-1 py-1 text-lg focus:border-solid focus:border-[#831B37] focus:outline-none";
+    var label = "mb-1 block text-sm font-bold tracking-wider text-[#831B37]/70 uppercase";
+}
+
+<div class="mx-auto max-w-md pt-6">
+    <h1 class="font-brush mb-8 text-center text-7xl leading-[0.85] text-[#831B37]">Make an account</h1>
+
+    <div class="paper-wrap">
+        <form asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="tint-cream space-y-7 px-8 pt-10 pb-8" data-torn="17">
+            <div asp-validation-summary="All" class="rounded-sm border-2 border-[#D35345] bg-[#f9e2de] p-3 text-sm text-[#831B37]"></div>
+
+            <div>
+                <label asp-for="Email" class="@label"></label>
+                <input asp-for="Email" autocomplete="email" class="@line" />
+            </div>
+
+            <div>
+                <label asp-for="Password" class="@label"></label>
+                <input asp-for="Password" autocomplete="new-password" class="@line" />
+                <p class="mt-1 text-xs text-[#831B37]/60">At least 8 characters.</p>
+            </div>
+
+            <div>
+                <label asp-for="ConfirmPassword" class="@label"></label>
+                <input asp-for="ConfirmPassword" autocomplete="new-password" class="@line" />
+            </div>
+
+            <button type="submit" class="w-full rounded-full bg-[#831B37] px-6 py-2.5 font-bold text-[#F5DC75] hover:bg-[#F07F47] hover:text-white">Make my account</button>
+        </form>
+    </div>
+
+    <p class="mt-6 text-center text-[#831B37]/80">
+        Already have one? <a asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="font-bold underline">Sign in</a>
+    </p>
+</div>

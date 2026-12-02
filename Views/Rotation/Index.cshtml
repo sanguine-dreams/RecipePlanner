@@ -19,32 +19,31 @@
 }
 
 @section HeaderActions {
+    @* The tote bag opens the shopping list. Fixed to the corner, so it stays reachable while scrolling. *@
     <button id="list-button" type="button" onclick="toggleDrawer()" aria-expanded="false" aria-controls="drawer"
-            class="flex items-center gap-2 rounded-sm bg-[#fffaf0] px-4 py-2 font-bold text-[#831B37] shadow-md hover:bg-[#F07F47] hover:text-white">
-        Shopping list
-        <span class="rounded-full bg-[#D35345] px-2 text-xs leading-5 text-white">@Model.Needed.Count</span>
+            aria-label="Shopping list, @Model.Needed.Count items"
+            class="fixed top-4 right-5 z-30 transition-transform hover:scale-110 hover:-rotate-6 lg:right-10">
+        <img src="~/img/decor/tote.svg" alt="" class="h-16 w-16 drop-shadow-[0_4px_4px_rgba(74,29,40,0.25)]" />
+        @if (Model.Needed.Count > 0)
+        {
+            <span class="absolute -top-1 -right-1 min-w-6 rounded-full border-2 border-[#F5DC75] bg-[#D35345] px-1.5 text-xs leading-5 font-bold text-white">@Model.Needed.Count</span>
+        }
     </button>
 }
 
 <div class="space-y-24">
 
-    @* ===== Current meal plan: one taped-up copy of the recipe card per meal ===== *@
+    @* ===== Current meal plan: one taped-up copy of the recipe card per meal.
+           With nothing planned the whole section is left out, so the recipes come first. ===== *@
+    @if (meals > 0)
+    {
     <section>
-        <div class="relative mb-12 flex flex-wrap items-end gap-x-6 gap-y-2">
+        <div class="relative mb-12 flex flex-wrap items-end gap-x-6 gap-y-2 pr-24">
             <h1 class="font-brush text-7xl leading-[0.85] text-[#831B37] sm:text-8xl">Current meal plan</h1>
-            @if (meals > 0)
-            {
-                <span class="mb-3 -rotate-6 rounded-md border-4 border-[#fffaf0] bg-[#F07F47] px-3 py-0.5 text-xl font-extrabold text-white uppercase shadow-lg">@meals @(meals == 1 ? "meal" : "meals")</span>
-            }
-            <img src="~/img/decor/shaker-12.svg" alt="" class="absolute -top-8 right-0 hidden h-28 rotate-6 opacity-85 md:block" />
+            <span class="mb-3 -rotate-6 rounded-md border-4 border-[#fffaf0] bg-[#F07F47] px-3 py-0.5 text-xl font-extrabold text-white uppercase shadow-lg">@meals @(meals == 1 ? "meal" : "meals")</span>
+            <img src="~/img/decor/shaker-12.svg" alt="" class="hidden h-24 rotate-6 opacity-85 md:block" />
         </div>
 
-        @if (meals == 0)
-        {
-            <p class="text-lg text-[#831B37]/80">Nothing planned yet. Press <strong>+</strong> on a recipe below.</p>
-        }
-        else
-        {
             <div class="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-x-6 gap-y-10">
                 @foreach (var item in Model.Recipes)
                 {
@@ -74,26 +73,27 @@
                     }
                 }
             </div>
-        }
     </section>
+    }
 
     @* ===== All recipes ===== *@
     <section>
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div class="flex items-end gap-4">
-                <h2 class="font-brush text-7xl leading-[0.85] text-[#831B37] sm:text-8xl">Recipes</h2>
-                <img src="~/img/decor/shaker-09.svg" alt="" class="mb-2 hidden h-16 -rotate-6 opacity-85 md:block" />
-            </div>
-            <a asp-controller="Recipes" asp-action="Create" class="rounded-sm bg-[#fffaf0] px-5 py-2 font-bold text-[#831B37] shadow-md hover:bg-[#F07F47] hover:text-white">+ New recipe</a>
+        <div class="mb-10 flex items-end gap-4 pr-24">
+            <h2 class="font-brush text-7xl leading-[0.85] text-[#831B37] sm:text-8xl">Recipes</h2>
+            <img src="~/img/decor/shaker-09.svg" alt="" class="mb-2 hidden h-16 -rotate-6 opacity-85 md:block" />
         </div>
 
-        @if (Model.AllRecipes.Count == 0)
-        {
-            <p class="text-lg text-[#831B37]/80">No recipes yet. Write your first one!</p>
-        }
-        else
-        {
             <div class="grid grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-8">
+                @* A blank sheet, always first: the way to write a new recipe *@
+                <a asp-controller="Recipes" asp-action="Create" class="paper-wrap group block transition-transform hover:-translate-y-1">
+                    <div class="flex h-full min-h-64 bg-[#fffaf0]/60 px-5 pt-7 pb-6 group-hover:bg-[#fffaf0]" data-torn="5">
+                        <div class="flex w-full flex-col items-center justify-center rounded-sm border-2 border-dashed border-[#831B37]/30 text-[#831B37]/60 group-hover:border-[#831B37]/60 group-hover:text-[#831B37]">
+                            <span class="font-brush text-8xl leading-none">+</span>
+                            <span class="font-brush text-4xl">@(Model.AllRecipes.Count == 0 ? "Your first recipe" : "New recipe")</span>
+                        </div>
+                    </div>
+                </a>
+
                 @foreach (var recipe in Model.AllRecipes)
                 {
                     <div class="paper-wrap cursor-pointer transition-transform hover:-translate-y-1" onclick="openRecipe('@recipe.RecipeId')">
@@ -143,7 +143,6 @@
                     </template>
                 }
             </div>
-        }
     </section>
 </div>
 

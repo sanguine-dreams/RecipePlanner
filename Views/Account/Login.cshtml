@@ -1,0 +1,39 @@
+@using RecipePlanner.Models.AccountViews
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Sign in";
+    var line = "w-full border-0 border-b-2 border-dashed border-[#831B37]/40 bg-transparent px-1 py-1 text-lg focus:border-solid focus:border-[#831B37] focus:outline-none";
+    var label = "mb-1 block text-sm font-bold tracking-wider text-[#831B37]/70 uppercase";
+}
+
+<div class="mx-auto max-w-md pt-6">
+    <h1 class="font-brush mb-8 text-center text-7xl leading-[0.85] text-[#831B37]">Sign in</h1>
+
+    <div class="paper-wrap">
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post" class="tint-cream space-y-7 px-8 pt-10 pb-8" data-torn="11">
+            <div asp-validation-summary="All" class="rounded-sm border-2 border-[#D35345] bg-[#f9e2de] p-3 text-sm text-[#831B37]"></div>
+
+            <div>
+                <label asp-for="Email" class="@label"></label>
+                <input asp-for="Email" autocomplete="email" class="@line" />
+            </div>
+
+            <div>
+                <label asp-for="Password" class="@label"></label>
+                <input asp-for="Password" autocomplete="current-password" class="@line" />
+            </div>
+
+            <label class="flex cursor-pointer items-center gap-2 text-sm">
+                <input asp-for="RememberMe" class="h-4 w-4 accent-[#831B37]" />
+                @Html.DisplayNameFor(m => m.RememberMe)
+            </label>
+
+            <button type="submit" class="w-full rounded-full bg-[#831B37] px-6 py-2.5 font-bold text-[#F5DC75] hover:bg-[#F07F47] hover:text-white">Sign in</button>
+        </form>
+    </div>
+
+    <p class="mt-6 text-center text-[#831B37]/80">
+        New here? <a asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="font-bold underline">Make an account</a>
+    </p>
+</div>

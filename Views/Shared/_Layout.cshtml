@@ -32,17 +32,22 @@
         <path d="M1420 270 L1412 210 L1478 210 L1470 270 Z" /><path d="M1478 222 q22 0 20 18 q-2 14 -24 14" />
     </svg>
 
-    <header class="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 lg:px-12">
-        <a class="font-brush text-5xl text-[#831B37]" asp-area="" asp-controller="Rotation" asp-action="Index">RecipePlanner</a>
-        @* Pages can put their own buttons here (the meal plan page puts the shopping list button) *@
-        @await RenderSectionAsync("HeaderActions", required: false)
-    </header>
+    @* Pages can put their own controls here (the meal plan page puts the shopping bag) *@
+    @await RenderSectionAsync("HeaderActions", required: false)
 
     <main role="main" class="relative z-10 w-full flex-1 px-6 pt-10 pb-64 lg:px-12">
         @RenderBody()
     </main>
 
     <footer class="relative z-10 pb-6 text-center text-xs text-[#831B37]/70">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            @* Sign-out is a POST with the anti-forgery token, so another site can't sign you out with a link *@
+            <form asp-controller="Account" asp-action="Logout" method="post" class="mb-1">
+                <span>@User.Identity.Name</span> ·
+                <button type="submit" class="underline hover:text-[#831B37]">sign out</button>
+            </form>
+        }
         &copy; 2026 RecipePlanner · Illustrations: <a href="https://www.vecteezy.com" class="underline">Vecteezy.com</a>
     </footer>
 
