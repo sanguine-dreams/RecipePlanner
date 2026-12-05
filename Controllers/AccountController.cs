@@ -29,19 +29,19 @@ public class AccountController(AppDbContext db, UserManager<AppUser> users, Sign
             return View(model);
         }
 
-        // The email is used as the username. lockoutOnFailure slows down password guessing.
+        // lockoutOnFailure slows down password guessing.
         var result = await signIn.PasswordSignInAsync(
-            model.Email.Trim(), model.Password, model.RememberMe, lockoutOnFailure: true);
+            model.UserName.Trim(), model.Password, model.RememberMe, lockoutOnFailure: true);
 
         if (result.Succeeded)
         {
             return BackTo(returnUrl);
         }
 
-        // Same message for "no such email" and "wrong password", so the form doesn't reveal which emails exist
+        // Same message for "no such user" and "wrong password"
         ModelState.AddModelError("", result.IsLockedOut
             ? "Too many wrong attempts. Try again in a few minutes."
-            : "That email and password don't match.");
+            : "That username and password don't match.");
         return View(model);
     }
 
@@ -62,7 +62,7 @@ public class AccountController(AppDbContext db, UserManager<AppUser> users, Sign
             return View(model);
         }
 
-        var email = model.Email.Trim();
+        var userName = model.UserName.Trim();
 
         // Household + account + claiming old data happen together, or not at all
         await using var transaction = await db.Database.BeginTransactionAsync();
@@ -72,7 +72,7 @@ public class AccountController(AppDbContext db, UserManager<AppUser> users, Sign
         db.Households.Add(household);
         await db.SaveChangesAsync();
 
-        var user = new AppUser { UserName = email, Email = email, HouseholdId = household.Id };
+        var user = new AppUser { UserName = userName, HouseholdId = household.Id };
         var created = await users.CreateAsync(user, model.Password);
         if (!created.Succeeded)
         {
